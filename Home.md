@@ -3,10 +3,9 @@
 ## Goal 
 The goal of the package is to find the optimal pricing scheme for bundling.
 
-Step 1 
+Step 1 The simulation of the reservation prices  
 
-The simulation of the reservation prices  
-The crucial stage of the simulation is to obtain the sample of the reservation prices from a two-dimensional distribution which can model a wide range of the possible price behaviors. For this purpose, we utilize the random samples from the various copula functions families with the different marginal distributions. The formal definition of the copula function is included in the article as the equation (5) and can be found in Nelsen (2013). Here we present a set of visualization for the first simulation in which:
+The crucial stage of the simulation is to obtain the sample of the reservation prices from a two-dimensional distribution which can model a wide range of the possible price behaviors. For this purpose, we utilize the random samples from the various copula functions families with the different marginal distributions. The formal definition of the copula function  can be found in Nelsen (2013). Here we present a set of visualization for the first simulation in which:
 * we used the Gaussians (Normal), Frank, Clayton, and Gumbel copulas to model the different types of the dependencies and the different degrees of the dependency measures 
 * we used the combinations of the marginal beta distributions to model the different prices behavior 
 The presented visualizations give a good intuition about i) the properties of the copula functions, ii)  the behavior of the prices generated in the research.  Based on the presented R-CRAN codes one can repeat and extend these simulations.
@@ -162,10 +161,4 @@ par(mar=c(2,2,5,0))
 plot(r1.r2, main="Scatterplot", xlab="r1", ylab="r2")
 hist <- hist(r1.r2[,2], xlab="r2", ylab="", main="Distribution of r2" )
 title("Rotated Clayton Copula ", outer=TRUE)
-
-
-
-
-
-
 ```
