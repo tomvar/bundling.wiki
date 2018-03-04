@@ -338,7 +338,8 @@ saveHTML({
   }},htmlfile = "Animation.html", img.name = "beta_no", title = "Animation", description = "Comparison of beta distributions" )
 
 ```
-Code 3
+## Code 3
+
 ```{r , echo=FALSE}
 # You will obtain the visualisation of PC, PB and MB optimum strategies 
 #
