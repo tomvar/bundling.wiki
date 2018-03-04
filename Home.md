@@ -144,9 +144,10 @@ Functions Max.Profit.PC(), Max.Profit.PB() and Max.Profit.MB() find the set of p
 
 ### Vizualization of the Finding optimal strategies – bundling R-CRAN package Code 3
 
+![](https://github.com/tomvar/bundling/blob/master/wiki/10.png)
 
+## Code 1 
 
-Code 1 
 ```{r , echo=FALSE}
 ############# Copula function behavior  #############
 # To load of required packages select the Section 0 and run (only once) 
@@ -292,6 +293,56 @@ plot(r1.r2, main="Scatterplot", xlab="r1", ylab="r2")
 hist <- hist(r1.r2[,2], xlab="r2", ylab="", main="Distribution of r2" )
 title("Rotated Clayton Copula ", outer=TRUE)
 ```
+## Code 2
 
+```{r , echo=FALSE}
+###  Animation - Comparison of beta distributions #################
+# To load of required packages select the Section 0 and run (only once)
+###### Check, installation and loading of required packages #######
+requiredPackages = c( "copula", "VineCopula", "animation") # list of required packages
+for(i in requiredPackages){
+  if(!require(i,character.only = TRUE)) install.packages(i)
+  library(i,character.only = TRUE) }
+################################################################### 
+# Change the parameters in the selected section and run it
+rho <-  - 0.7  # You can change the correlation coefficient rho 
+###################################################################
+y.factor11 <- c( seq(0.6,1.4, by = 0.2), rep(1.4, 4), seq(1.4,0.6 , by = -0.2), rep(0.6, 8) ) 
+y.factor12 <- c( seq(0.6,1.4, by = 0.2), rep(1.4, 4), rep(1.4, 4), rep(1.4,4), seq(1.4,0.6 , by = -0.2)  )  
+y.factor21 <- c( rep(0.6, 5), seq(0.7,1.4, by = 0.2),rep(1.4, 4), seq(1.4,0.6 , by = -0.2), rep(0.6,4) )
+y.factor22 <- c( rep(0.6, 5), seq(0.7,1.4, by = 0.2), seq(1.4,0.6 , by = -0.2),rep(0.6,8))
+y<- cbind(y.factor11,y.factor12,y.factor21,y.factor22)
+iter.y <- length(y.factor11)
+x <- seq(0.001, 0.999, length=2000)
+N <- length(x)
+# Loop of animation
+saveHTML({
+  ani.options(interval = 0.5, nmax = 30)
+  for (j in 1:iter.y) {
+    
+    copula.r1.r2 <- mvdc(normalCopula(rho, dim = 2), 
+                         margins=c("beta", "beta"),
+                         paramMargins=list(list(y.factor11[j],y.factor12[j]), list(y.factor21[j],y.factor22[j])))
+    r1.r2 <- data.frame(rMvdc(N, copula.r1.r2))
+    
+    # Graph 
+    par(mfrow=c(2,2), oma=c(0,0,2,0))
+    par(mar=c(2,2,5,0))
+    hist <- hist(r1.r2[,1], xlab="r1", ylab="", ylim = c(0,N/3) , main=paste0("r1 beta[",y.factor11[j],",",y.factor12[j],"]") )
+    par(mar=c(1,0,2,0))
+    persp(copula.r1.r2, dMvdc, xlim = c(0, 1), ylim = c(0, 1), ticktype = "simple", xlab="r1", ylab="r1", main="Copula" )
+    par(mar=c(2,2,5,0))
+    plot(r1.r2, main="Scatterplot", xlab="r1", ylab="r2")
+    hist <- hist(r1.r2[,2], xlab="r2", ylab="", ylim = c(0,N/3),main=paste0("r2 beta[",y.factor21[j],",",y.factor22[j],"]") )
+    title(paste("Combination No. = ", j), outer=TRUE) 
+  }},htmlfile = "Animation.html", img.name = "beta_no", title = "Animation", description = "Comparison of beta distributions" )
 
+```
+Code 3
+```{r , echo=FALSE}
 
+```
+Code 4
+```{r , echo=FALSE}
+
+```
