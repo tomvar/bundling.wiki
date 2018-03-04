@@ -18,7 +18,7 @@ To show the difference in copulas with regard to the marginal distributions, use
 ![wiki1 ](https://github.com/tomvar/bundling/blob/master/wiki/3.png)
 
 ```{r , echo=FALSE}
-############# Copula function behavior  #############
+############# Copula function behavior Example code  #############
 # To load of required packages select the Section 0 and run (only once) 
 # Run the examples of copula function in one section and change the parameters 
 
@@ -69,98 +69,6 @@ hist <- hist(r1.r2[,2], xlab="r2", ylab="", main="Distribution of r2" )
 title("Normal copula", outer=TRUE) 
 ############# END Section 1 ###############################
 
-############# Section 2 ####################################
-############# Frank copula with beta marginal distributions 
-N <- 5000 
-tau <- 2 
-copula.r1.r2<-mvdc(frankCopula(tau),
-                   margins=c("beta", "beta"),
-                   paramMargins=list(list(5,2), list(2,2)))
-r1.r2 <- data.frame(rMvdc(N, copula.r1.r2))
-# Graph 
-par(mfrow=c(2,2))
-par(mar=c(2,2,5,0))
-hist <- hist(r1.r2[,1], xlab="r1", ylab="", main="Distribution of r1" )
-par(mar=c(0,0,1,0))
-persp(copula.r1.r2, dMvdc, xlim = c(0, 1), ylim = c(0, 1), ticktype = "simple", xlab="r1", ylab="r1",  main="PDF")
-par(mar=c(2,2,5,0))
-plot(r1.r2, main="Scatterplot", xlab="r1", ylab="r2")
-hist <- hist(r1.r2[,2], xlab="r2", ylab="", main="Distribution of r2" )
-title("Frank Copula", outer=TRUE) 
-############# End Section 2 ##################################
-
-############# Section 3a ##############################################
-############# Gumbel copula (tau = 4 ) with marginal with marginal uniform distributions 
-N <- 5000 
-tau <- 4  
-copula.r1.r2 <- mvdc(gumbelCopula(tau), 
-                     margins=c("unif", "unif"),
-                     paramMargins=list(list(0,1), list(0,1)))
-r1.r2 <- rMvdc(N, copula.r1.r2)
-# Graph 
-par(mfrow=c(2,2), oma=c(0,0,2,0), mar=c(2,2,5,0))
-hist <- hist(r1.r2[,1], xlab="r1", ylab="", main="Distribution of r1" )
-par(mar=c(0,0,1,0))
-persp(copula.r1.r2, dMvdc, xlim = c(0, 1), ylim = c(0, 1), ticktype = "simple", xlab="r1", ylab="r1",  main="PDF" )
-par(mar=c(2,2,5,0))
-plot(r1.r2, main="Scatterplot", xlab="r1", ylab="r2")
-hist <- hist(r1.r2[,2], xlab="r2", ylab="", main="Distribution of r2" )
-title("Gumbel Cipula", outer=TRUE) 
-
-############# Section 3b ##############################################
-############# Rotated 90' Gumbel copula (tau = - 4 ) with marginal uniform distributions 
-N <- 5000 
-tau <- - 4  
-copula.r1.r2 <- mvdc(r90GumbelCopula(tau), 
-                     margins=c("unif", "unif"),
-                     paramMargins=list(list(0,1), list(0,1)))
-r1.r2 <- rMvdc(N, copula.r1.r2)
-# Graph 
-par(mfrow=c(2,2), oma=c(0,0,2,0), mar=c(2,2,5,0))
-hist <- hist(r1.r2[,1], xlab="r1", ylab="", main="Distribution of r1" )
-par(mar=c(0,0,1,0))
-persp(copula.r1.r2, dMvdc, xlim = c(0, 1), ylim = c(0, 1), ticktype = "simple", xlab="r1", ylab="r1",  main="PDF" )
-par(mar=c(2,2,5,0))
-plot(r1.r2, main="Scatterplot", xlab="r1", ylab="r2")
-hist <- hist(r1.r2[,2], xlab="r2", ylab="", main="Distribution of r2" )
-title("r90Gumbel", outer=TRUE) 
-
-############# Section 4a ##############################################
-############# Clayton copula (tau = 5 ) uniform marginal distributions
-N <- 5000 
-tau <- 4  
-copula.r1.r2 <- mvdc(claytonCopula(5), 
-                     margins=c("unif", "unif"),
-                     paramMargins=list(list(0,1), list(0,1)))
-r1.r2 <- data.frame(rMvdc(N, copula.r1.r2))
-# Graph 
-par(mfrow=c(2,2))
-par(mar=c(2,2,5,0))
-hist <- hist(r1.r2[,1], xlab="r1", ylab="", main="Distribution of r1" )
-par(mar=c(0,0,1,0))
-persp(copula.r1.r2, dMvdc, xlim = c(0, 1), ylim = c(0, 1), ticktype = "simple", xlab="r1", ylab="r1",  main="PDF" )
-par(mar=c(2,2,5,0))
-plot(r1.r2, main="Scatterplot", xlab="r1", ylab="r2")
-hist <- hist(r1.r2[,2], xlab="r2", ylab="", main="Distribution of r2" )
-title(" Clayton Copula ", outer=TRUE) 
-############# Section 3b ##############################################
-############# Rotated 90' Clayton  copula (tau = - 5 ) with marginal uniform distributions 
-N <- 5000 
-tau <- 4  
-copula.r1.r2 <- mvdc(r90ClaytonCopula(-5), 
-                     margins=c("unif", "unif"),
-                     paramMargins=list(list(0,1), list(0,1)))
-r1.r2 <- data.frame(rMvdc(N, copula.r1.r2))
-# Graph 
-par(mfrow=c(2,2))
-par(mar=c(2,2,5,0))
-hist <- hist(r1.r2[,1], xlab="r1", ylab="", main="Distribution of r1" )
-par(mar=c(0,0,1,0))
-persp(copula.r1.r2, dMvdc, xlim = c(0, 1), ylim = c(0, 1), ticktype = "simple", xlab="r1", ylab="r1",  main="PDF" )
-par(mar=c(2,2,5,0))
-plot(r1.r2, main="Scatterplot", xlab="r1", ylab="r2")
-hist <- hist(r1.r2[,2], xlab="r2", ylab="", main="Distribution of r2" )
-title("Rotated Clayton Copula ", outer=TRUE)
 ```
 Three Archimedean copulas: the Frank, Clayton and Gumbel copulas differ then the Gaussians copulas in the representation of the dependency of the reservation prices r1, r2. The dependency between the marginal distributions is measured by one parameter. Three Archimedean copulas use different than linear Pearson correlation dependency measures. The Gumbel, Clayton and Frank copulas exhibit the significant differences in their proprieties. Thus their direct comparison is difficult. 
 The Clayton copula has an asymmetric degree of the dependence τ between the variables, i.e., an increase of the prices is accompanied by an increase in the relationship between the valuations. It is more likely that people with the high valuation of y1 will also highly value y2. On the other hand, a decrease in the valuations lowers the dependence between them. This means that the high-value customers are more homogeneous than the customers with the low valuations. The Gumbel copula also introduces an asymmetric dependence between the variables, but of the reverse relation to the Clayton copula. The customers with the lower prices are more homogeneous in their valuations than the customers with, the higher valuations. The Frank copula may be a benchmark to compare these two types of copulas because both negative and positive dependences are symmetric. The Gumbel copula models only a positive dependence, while the Frank and Clayton copulas model them both. Clayton copula for the parameter τ=-1 shows a perfect negative dependence similar to the Gaussian copula for ρ=-1. For τ∈[-1,0) the distribution of prices remains unintuitive. For the reservation prices (r1, r2) close to 0, there are no observations, and there exists a convex function, which cuts off the areas with and without observations. 
