@@ -1,14 +1,14 @@
 # Goal 
 The goal of the package is to find the optimal pricing scheme for bundling.
 
-##Step 1 The simulation of the reservation prices  
+## Step 1 The simulation of the reservation prices  
 
 The crucial stage of the simulation is to obtain the sample of the reservation prices from a two-dimensional distribution which can model a wide range of the possible price behaviors. For this purpose, we utilize the random samples from the various copula functions families with the different marginal distributions. The formal definition of the copula function  can be found in Nelsen (2013). Here we present a set of visualization for the first simulation in which:
 * we used the Gaussians (Normal), Frank, Clayton, and Gumbel copulas to model the different types of the dependencies and the different degrees of the dependency measures 
 * we used the combinations of the marginal beta distributions to model the different prices behavior 
 The presented visualizations give a good intuition about i) the properties of the copula functions, ii)  the behavior of the prices generated in the research.  Based on the presented R-CRAN codes one can repeat and extend these simulations.
 
-###Why copulas?
+### Why copulas?
 For simplicity, one can treat a copula as a joint distribution of the random variables. But by using a copula function one can define independently: 
 * the various types of the dependencies between the variables 
 * the type of each marginal distribution and their parameters
@@ -68,9 +68,9 @@ plot(r1.r2, main="Scatterplot", xlab="r1", ylab="r2")
 hist <- hist(r1.r2[,2], xlab="r2", ylab="", main="Distribution of r2" )
 title("Normal copula", outer=TRUE) 
 ############# END Section 1 ###############################
-
 ```
 Three Archimedean copulas: the Frank, Clayton and Gumbel copulas differ then the Gaussians copulas in the representation of the dependency of the reservation prices r1, r2. The dependency between the marginal distributions is measured by one parameter. Three Archimedean copulas use different than linear Pearson correlation dependency measures. The Gumbel, Clayton and Frank copulas exhibit the significant differences in their proprieties. Thus their direct comparison is difficult. 
+
 The Clayton copula has an asymmetric degree of the dependence τ between the variables, i.e., an increase of the prices is accompanied by an increase in the relationship between the valuations. It is more likely that people with the high valuation of y1 will also highly value y2. On the other hand, a decrease in the valuations lowers the dependence between them. This means that the high-value customers are more homogeneous than the customers with the low valuations. The Gumbel copula also introduces an asymmetric dependence between the variables, but of the reverse relation to the Clayton copula. The customers with the lower prices are more homogeneous in their valuations than the customers with, the higher valuations. The Frank copula may be a benchmark to compare these two types of copulas because both negative and positive dependences are symmetric. The Gumbel copula models only a positive dependence, while the Frank and Clayton copulas model them both. Clayton copula for the parameter τ=-1 shows a perfect negative dependence similar to the Gaussian copula for ρ=-1. For τ∈[-1,0) the distribution of prices remains unintuitive. For the reservation prices (r1, r2) close to 0, there are no observations, and there exists a convex function, which cuts off the areas with and without observations. 
 
 ![w2](https://github.com/tomvar/bundling/blob/master/wiki/4.png)
@@ -85,6 +85,29 @@ Finally, the prices r1 and r2 were generated with the copulas with the varying d
 
 ###Why beta distributions?
 With two marginal beta distributions of the different degrees of the dependency, one can model the all possible variants of the consumer segmentation for a two product case. The beta distribution is very flexible. The combination of the parameters α and β give all possible behaviors of the prices.  The graph below shows the all used distributions.
+
+![](https://github.com/tomvar/bundling/blob/master/wiki/7.png)
+
+For each copula, we have analyzed 22 different combinations of the marginal beta distributions. Generated r1 and r2 were defined at [0,1], but their behavior can reflect the entire spectrum of the possible price relationships. For better visualization, we create an animation. One can create an own animation by running R script Code 2. The results will be saved as an HTTP file Animation.http. 
+
+![](https://github.com/tomvar/bundling/blob/master/wiki/8.png)
+
+References for copula functions
+
+The most comprehensive introduction to copula functions:
+* Nelsen, R. B. (2013). An introduction to copulas (Vol. 139). Springer Science & Business Media. 
+
+The R packages used to create the simulation:
+* copula 
+Yan, J. (2007). Enjoy the joy of copulas: with a package copula. Journal of Statistical Software, 21(4), 1-21.
+Kojadinovic I, Yan J (2010b).  Modeling Multivariate Distributions with Continuous Margins Using the copula R Package. Journal of Statistical Software, 34 (9),  1–20. 
+* VineCopula 
+Schepsmeier, U., Stoeber, J., Brechmann, E. C., Graeler, B., Nagler, T., Erhardt, T., …& Killiches, M. (2017). Package ‘VineCopula’.
+Brechmann, E., & Schepsmeier, U. (2013). Cdvine: Modeling dependence with c-and d-vine copulas in r. Journal of Statistical Software, 52(3), 1-27.
+* Animation
+Xie, Y. (2013). animation: An R package for creating animations and demonstrating statistical methods. Journal of Statistical Software, 53(1), 1-27.
+
+
 
 
 
