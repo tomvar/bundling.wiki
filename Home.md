@@ -84,13 +84,16 @@ To obtain the interpretable and negative dependence for the Clayton and Gumbel c
 Finally, the prices r1 and r2 were generated with the copulas with the varying dependency parameters: i) Gaussian ρ∈[-1,1] ii) Frank τ∈[-10,10]\\{∅} , iii) rotated Gumbel τ∈[-6, 1] and Gumbel τ∈[1,6] iv) rotated Clayton τ ∈[-6,0] and Clayton τ ∈(0,6].
 
 ###Why beta distributions?
+
 With two marginal beta distributions of the different degrees of the dependency, one can model the all possible variants of the consumer segmentation for a two product case. The beta distribution is very flexible. The combination of the parameters α and β give all possible behaviors of the prices.  The graph below shows the all used distributions.
 
 ![](https://github.com/tomvar/bundling/blob/master/wiki/7.png)
 
+![](https://github.com/tomvar/bundling/blob/master/wiki/8.png)
+
 For each copula, we have analyzed 22 different combinations of the marginal beta distributions. Generated r1 and r2 were defined at [0,1], but their behavior can reflect the entire spectrum of the possible price relationships. For better visualization, we create an animation. One can create an own animation by running R script Code 2. The results will be saved as an HTTP file Animation.http. 
 
-![](https://github.com/tomvar/bundling/blob/master/wiki/8.png)
+![](https://github.com/tomvar/bundling/blob/master/wiki/9.png)
 
 References for copula functions
 
@@ -107,8 +110,37 @@ Brechmann, E., & Schepsmeier, U. (2013). Cdvine: Modeling dependence with c-and 
 * Animation
 Xie, Y. (2013). animation: An R package for creating animations and demonstrating statistical methods. Journal of Statistical Software, 53(1), 1-27.
 
+## Step 2 Finding optimal strategies – bundling R-CRAN package
 
+Function Cost.Bundle() generates the value of the cost function. Arguments of this command are: 
+* n1, n2 size of production of goods y1 i y2, 
+* the scale parameter α, for α <1 technology exhibits the economies of scale of production, for α> 1 there are diseconomies of scale. 
+* the scope parameter β. Values of this parameter should be in the range [0.5, 1.0] per analogy to the values in the analysis of consumption by Venkatesh & Kamakura (2003), 
+* c1 and c2 are the stand-alone costs of producing the unit of product y1 and y2. For the α = 0 and β = 0, c1, c2 are the marginal cost of production.
+* FC is the fixed cost of production. For simulation with non-zero costs, value of this parameter is set in an arbitrary manner after carrying out a series of simulation experiments. The value of the fixed should be optimal for visualization of the relationship between the properties of the cost function and profitability of individual pricing strategies.
 
+Output of this function is the value of the total cost TC of production y1 = n1 and y2 = n2 in form: 
+TC=FC+[ (1-β_12 )( c_1 n_b1^ +c_2 n_b2^  )+( c_1 n_s1^  )+(c_2 n_s2^  )]^(1-α)	
 
+Functions Profit.PC(), Profit.PB() and Profit.MB() can find the value of the costs, profits and consumer surplus for given strategy. These functions also calculate the volume of demand for given sets of prices. Input data are for the three strategies: single price or set of prices (p1, p2) in Pure Components (PC) strategy, price (pb) in Pure Bundling (PC) strategy or set of prices (p1, p2, pb) for Mixed Bundling (MB) and other parameters: i) distributions of reservations prices (r1, r2), ii) parameters of the cost function, iii) the degree of contingency parameter θ. 
 
+Arguments for this command are:
+* A vector of reservation prices (r1, r2) (generated or real data). Because of the computational procedures and quality visualization in conducted simulations the distribution of reservation prices was assumed to be in the range [0,1]. Simulation uses mainly the scaled Beta distributions and uniform distributions in this range. For normal distribution value of parameters (mean μ and standard deviation σ) were determined so that the majority of observation can be found in given range. 
+* Price or set of prices for given strategies (p1, p2), (pb) or (p1, p2, pb),
+* All parameters of the cost function, 
+* Parameter θ of the degree of contingency of goods,
+The results of this function are:
+* Profit and total cost of the company, 
+* Consumer surplus as the difference between reservation prices and the prices contained in the given set of prices, 
+* Vector of reservation prices for consumers who have not bought the desired goods at a given set of prices,
+* Vector of reservation prices for consumers who bought y1 for strategy PC, MB, 
+* Vector of reservation prices for consumers who bought y2 for strategy PC, MB, 
+* Vector of reservation prices for consumers who bought both y1 and y2 for strategy PC,
+* Vector of reservation prices for consumers who bought the bundle for strategy PB or MB.
+
+Functions Prices.PC(), Prices.PB() and Prices.MB() generate vectors of set of prices (p1, p2), (pb) or (p1, p2, pb), which are all possible combinations of prices obtainable from a given price range [p1,min, p1,max], [p2,min, p2,max], [pb,min, pb,min] and the step defining the smallest division into monetary units.
+
+Functions Max.Profit.PC(), Max.Profit.PB() and Max.Profit.MB() find the set of prices which maximizes the profit for a given strategy, for given distribution of reservation prices (r1, r2), vector of set of prices (p1, p2), (pb) or (p1, p2, pb) generated with Prices.PC(), Prices.PB() and Prices.MB() functions, parameters of the cost function and parameter θ for the degree of contingency of goods. Inputs in these functions are the same as in the case of Profit.PC(), Profit.PB() and Profit.MB() functions, except that instead of a single set of prices, one gives a vector comprising all possible sets of prices generated by the Prices.PC(), Prices.PB() and Prices.MB() functions. The results of these function are: selected results of the functions Prices.PC(), Prices.PB() and Prices.MB() calculated for sets of prices (p1, p2), (pb) or (p1, p2, pb) that maximize the company's profits. To avoid the ambiguity, i.e. the same profit for few different sets of prices, a decisive criterion is a higher level of consumer surplus. Reaching the same level of profit, monopolist will choose this set, which gives greater consumer surplus. .PC(), Max.Profit.PB() and Max.Profit.MB() find the set of prices which maximizes the profit for a given strategy, for given distribution of reservation prices (r1, r2), vector of set of prices (p1, p2), (pb) or (p1, p2, pb). The results of these function are: selected results of the functions Prices.PC(), Prices.PB() and Prices.MB() calculated for sets of prices (p1, p2), (pb) or (p1, p2, pb) that maximize the company's profits. To avoid the ambiguity, i.e. the same profit for few different sets of prices, a decisive criterion is a higher level of consumer surplus. Reaching the same level of profit, monopolist will choose this set, which gives greater consumer surplus.
+
+### Vizualization of the Finding optimal strategies – bundling R-CRAN package Code 3
 
